@@ -17,14 +17,14 @@ export const JOB_FEE_VALID_DAYS = 365;
 /** … or until this many interviews have been arranged, whichever comes first. */
 export const JOB_FEE_INTERVIEWS = 10;
 
-export const PAYMENT_STATUSES = ["PENDING", "PAID", "CANCELLED", "FAILED", "CHARGEDBACK"] as const;
+export const PAYMENT_STATUSES = ["PENDING", "PAID", "CANCELLED", "FAILED", "REFUNDED", "CHARGEDBACK"] as const;
 export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];
 
 export function isFeeKind(v: unknown): v is FeeKind {
   return typeof v === "string" && (FEE_KINDS as readonly string[]).includes(v);
 }
 
-/** "10.00" — the format PayHere expects. */
+/** "10.00" — the format PayPal expects. */
 export function amountString(cents: number) {
   return (cents / 100).toFixed(2);
 }

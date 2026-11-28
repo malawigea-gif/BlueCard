@@ -26,7 +26,7 @@ This Privacy Policy explains how **{{siteName}}** ({{website}}) collects, uses a
 * Account details: name, email address, phone number and password (stored only in encrypted form).
 * Registration details: full name, NIC / passport number, date of birth, gender, address, country, occupation, photograph and copies of identity and qualification documents you upload.
 * Assessment results: your answers and scores in the online eligibility test.
-* Payment records: the fee paid, amount, date, order number and payment status. **Card details are entered on the secure PayHere payment page and are never received or stored by us.**
+* Payment records: the fee paid, amount, date, order number and payment status. **Payments are made on PayPal's secure pages (with a PayPal account or a card); we never receive or store your card or PayPal login details.**
 * Messages you send us through the contact form or by email.
 
 ## 2. How we use your information
@@ -40,7 +40,7 @@ This Privacy Policy explains how **{{siteName}}** ({{website}}) collects, uses a
 We share only what is needed for your application with:
 * Prospective employers and recruitment partners in Germany (with your consent for each application).
 * Authorities responsible for qualification recognition, the German embassy / consulate and other government bodies.
-* PayHere (Pvt) Ltd, which processes card payments.
+* PayPal, which processes online payments.
 * Our technology providers, who host the website and database (Vercel and Supabase).
 We do not sell your personal information.
 
@@ -94,7 +94,7 @@ Duplicate payments and payments charged because of a technical error are refunde
 Email {{email}} or call {{phone}} with your name, NIC / passport number and the **order number** shown on your payment receipt. We will reply within 5 working days.
 
 ## 6. How refunds are paid
-Approved refunds are returned to the card or account used for the original payment through PayHere, normally within 14 working days. Payments made in a foreign currency are refunded in the same currency; the amount you receive may differ slightly because of your bank's exchange rate and charges.
+Approved refunds are returned to the card or account used for the original payment through PayPal, normally within 14 working days. Payments made in a foreign currency are refunded in the same currency; the amount you receive may differ slightly because of your bank's exchange rate and charges.
 
 ## 7. Cancelling your registration
 You may cancel your registration at any time by contacting us. Refunds for fees already paid follow the rules above.
@@ -127,7 +127,7 @@ The online test has a time limit and each question can be answered only once. Ea
 
 ## 5. Fees and payment
 * The fees are shown on the website before you pay: job matching & interviews fee {{jobFee}} and visa & service fee {{visaFee}}.
-* Online payments are processed securely by PayHere. We never receive your card details.
+* Online payments are processed securely by PayPal (PayPal account or card). We never receive your card details.
 * A fee is due only when you reach the step it belongs to. Cancellations and refunds follow our Refund & Cancellation Policy.
 
 ## 6. Acceptable use
@@ -166,7 +166,7 @@ Diese Datenschutzerklärung erläutert, wie **{{siteName}}** ({{website}}) Ihre 
 * Kontodaten: Name, E-Mail-Adresse, Telefonnummer und Passwort (nur verschlüsselt gespeichert).
 * Registrierungsdaten: vollständiger Name, NIC- / Reisepassnummer, Geburtsdatum, Geschlecht, Anschrift, Land, Beruf, Foto sowie Kopien der von Ihnen hochgeladenen Ausweis- und Qualifikationsnachweise.
 * Testergebnisse: Ihre Antworten und Punktzahlen im Online-Eignungstest.
-* Zahlungsdaten: bezahlte Gebühr, Betrag, Datum, Bestellnummer und Zahlungsstatus. **Kartendaten geben Sie auf der sicheren Zahlungsseite von PayHere ein; wir erhalten oder speichern sie nie.**
+* Zahlungsdaten: bezahlte Gebühr, Betrag, Datum, Bestellnummer und Zahlungsstatus. **Zahlungen erfolgen auf den sicheren Seiten von PayPal (mit PayPal-Konto oder Karte); Karten- oder PayPal-Zugangsdaten erhalten oder speichern wir nie.**
 * Nachrichten, die Sie uns über das Kontaktformular oder per E-Mail senden.
 
 ## 2. Wofür wir Ihre Daten verwenden
@@ -180,7 +180,7 @@ Diese Datenschutzerklärung erläutert, wie **{{siteName}}** ({{website}}) Ihre 
 Wir geben nur die für Ihre Bewerbung nötigen Daten weiter an:
 * Potenzielle Arbeitgeber und Vermittlungspartner in Deutschland (mit Ihrer Zustimmung für jede Bewerbung).
 * Anerkennungsstellen, die deutsche Botschaft / das Konsulat und andere Behörden.
-* PayHere (Pvt) Ltd, das Kartenzahlungen abwickelt.
+* PayPal, das Online-Zahlungen abwickelt.
 * Unsere Technikdienstleister, die Website und Datenbank betreiben (Vercel und Supabase).
 Wir verkaufen Ihre Daten nicht.
 
@@ -234,7 +234,7 @@ Doppelte Zahlungen und Belastungen aufgrund eines technischen Fehlers werden vol
 Schreiben Sie an {{email}} oder rufen Sie {{phone}} an und nennen Sie Ihren Namen, Ihre NIC- / Reisepassnummer und die **Bestellnummer** auf Ihrem Zahlungsbeleg. Wir antworten innerhalb von 5 Werktagen.
 
 ## 6. Auszahlung von Erstattungen
-Genehmigte Erstattungen werden über PayHere auf die Karte bzw. das Konto der ursprünglichen Zahlung zurückgezahlt, in der Regel innerhalb von 14 Werktagen. Zahlungen in Fremdwährung werden in derselben Währung erstattet; durch Wechselkurse und Gebühren Ihrer Bank kann der erhaltene Betrag leicht abweichen.
+Genehmigte Erstattungen werden über PayPal auf die Karte bzw. das Konto der ursprünglichen Zahlung zurückgezahlt, in der Regel innerhalb von 14 Werktagen. Zahlungen in Fremdwährung werden in derselben Währung erstattet; durch Wechselkurse und Gebühren Ihrer Bank kann der erhaltene Betrag leicht abweichen.
 
 ## 7. Kündigung der Registrierung
 Sie können Ihre Registrierung jederzeit kündigen, indem Sie uns kontaktieren. Für bereits gezahlte Gebühren gelten die obigen Regeln.
@@ -267,7 +267,7 @@ Der Online-Test ist zeitlich begrenzt, und jede Frage kann nur einmal beantworte
 
 ## 5. Gebühren und Zahlung
 * Die Gebühren werden vor der Zahlung auf der Website angezeigt: Vermittlungs- & Vorstellungsgebühr {{jobFee}} und Visa- & Servicegebühr {{visaFee}}.
-* Online-Zahlungen werden sicher über PayHere abgewickelt. Wir erhalten Ihre Kartendaten nie.
+* Online-Zahlungen werden sicher über PayPal abgewickelt (PayPal-Konto oder Karte). Wir erhalten Ihre Kartendaten nie.
 * Eine Gebühr wird erst fällig, wenn Sie den zugehörigen Schritt erreichen. Für Stornierungen und Erstattungen gilt unsere Rückerstattungs- & Stornierungsrichtlinie.
 
 ## 6. Zulässige Nutzung

@@ -67,7 +67,7 @@ When a member reaches journey step **2. Eligibility assessment**, the **Eligibil
 - All results are listed under **Admin → Eligibility tests**.
 - Change the duration, number of attempts and pass mark (60%) in `src/lib/assessment/config.ts`.
 
-## Fees (PayHere)
+## Fees (PayPal)
 
 - **Job matching & interviews fee ($12):** when a member reaches step **5. Job matching & interviews** (after qualification recognition), their profile shows a "Pay $12.00" button. The fee is valid for **one year** or **10 interviews**, whichever comes first; after that the member pays again.
 - **Visa & service fee ($115):** paid when the member reaches step **7. Visa application**.
@@ -75,12 +75,17 @@ When a member reaches journey step **2. Eligibility assessment**, the **Eligibil
 - An Admin cannot move a member past step 5 or step 7 until the matching fee has been paid.
 - All payments are listed under **Admin → Payments**. Change amounts and terms in `src/lib/payments/config.ts`.
 
-### Setting up PayHere
+### Setting up PayPal
 
-1. In your PayHere merchant account, go to **Settings → Domains & Credentials** and add your domain to get the Merchant ID and Merchant Secret. For testing, use a separate account at sandbox.payhere.lk.
-2. Add `SITE_URL`, `PAYHERE_MERCHANT_ID`, `PAYHERE_MERCHANT_SECRET` and `PAYHERE_SANDBOX` to `.env` (see `.env.example`), then restart the server.
-3. PayHere confirms each payment by calling `SITE_URL/api/payhere/notify`. **PayHere cannot reach localhost.** When testing on your own computer, add `PAYHERE_APP_ID` and `PAYHERE_APP_SECRET` (Settings → API Keys) so the site can ask PayHere directly when the member returns.
-4. Fees are charged in USD — PayHere Lite accepts only LKR and USD.
+Members pay on PayPal's own pages — with a PayPal account or by debit / credit card (guest checkout). The money goes to the PayPal **business** account whose app keys you use.
+
+1. Log in at https://developer.paypal.com with the business PayPal account → **Apps & Credentials**. On the **Sandbox** tab, create an app and copy its **Client ID** and **Secret**.
+2. Add `SITE_URL`, `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` and `PAYPAL_SANDBOX="true"` to `.env` (see `.env.example`), then restart the server. Test with the sandbox *personal* account listed under **Testing Tools → Sandbox Accounts** (no real money).
+3. When the member comes back from PayPal, the site takes the payment (`/profile/pay/<order>`). This works on localhost too.
+4. **Webhook (recommended on the live site):** in the app, **Webhooks → Add webhook**, URL `SITE_URL/api/paypal/webhook`, events *Checkout order approved*, *Payment capture completed / pending / denied / refunded / reversed*. Put the **Webhook ID** into `PAYPAL_WEBHOOK_ID`. It catches members who close the browser after paying, and refunds or reversals made in PayPal. PayPal cannot reach localhost.
+5. **Going live:** switch to the **Live** tab, create an app there, put its Client ID / Secret on Vercel, set `PAYPAL_SANDBOX="false"`, add the live webhook and its ID, then redeploy.
+6. Fees are charged in USD (`src/lib/payments/config.ts`). Refunds are made from the PayPal account (Activity → the payment → Refund); with the webhook set up, the site marks the payment as *Refunded*.
+7. After changing `prisma/schema.prisma` run `npm run db:push` once (adds the `paypalOrderId` / `paypalCaptureId` columns to the Payment table).
 
 ## Hosting online (free): Vercel + Supabase
 
@@ -111,9 +116,9 @@ If you do not need the old data, run `npm run db:seed` instead of `db:migrate-fr
 ### 3. GitHub → Vercel
 1. Create a **private** GitHub repository and push the code. `.env`, `dev.db` and `uploads/` are not pushed (see `.gitignore`).
 2. On https://vercel.com, choose **Add New → Project** and import that repository. Vercel detects Next.js automatically.
-3. Under **Environment Variables**, add everything from `.env`: `DATABASE_URL`, `DIRECT_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `AUTH_SECRET` (a long random string) and the PayHere values. Set `SITE_URL` to `https://<your-project>.vercel.app`.
+3. Under **Environment Variables**, add everything from `.env`: `DATABASE_URL`, `DIRECT_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `AUTH_SECRET` (a long random string) and the PayPal values. Set `SITE_URL` to `https://<your-project>.vercel.app`.
 4. Click **Deploy**. From then on, every push to GitHub is deployed automatically.
-5. In PayHere **Domains & Credentials**, add the `<your-project>.vercel.app` domain and put the Merchant Secret for that domain into `PAYHERE_MERCHANT_SECRET` on Vercel.
+5. In your PayPal app, add the webhook for `https://<your-domain>/api/paypal/webhook` and put its ID into `PAYPAL_WEBHOOK_ID` on Vercel.
 
 ### Free plan limits
 - **Supabase:** 500 MB database and 1 GB of files. A project that nobody uses for a week is paused; restore it from the dashboard.
@@ -173,7 +178,7 @@ If you do not need the old data, run `npm run db:seed` instead of `db:migrate-fr
    npm run payments:remove -- --order=BCJ-MUVIULU7-D400FE --yes   # ඇත්තටම ඉවත් කරයි
    ```
    පරීක්ෂණ සාමාජිකයාගේ සියලු ගෙවීම්: `--email=test@example.com`. ඊට සම්බන්ධ interviews ඉතිරි වේ (fee එකට ගණන් නොවේ).
-6. **PayHere live** — www.payhere.lk ගිණුම සක්‍රිය කර (NIC/BR, බැංකු විස්තර), domain එක් කර Vercel හි live Merchant ID / Secret + `PAYHERE_SANDBOX=false`
+6. **PayPal live** — PayHere වෙනුවට දැන් PayPal (Taiwan business ගිණුම). Live app එකේ Client ID / Secret, `PAYPAL_SANDBOX=false` සහ webhook ID Vercel හි දමන්න (ඉහත "Setting up PayPal" බලන්න)
 7. **ආරක්ෂාව** — Admin මුරපදය, Supabase DB මුරපදය සහ `service_role` key වෙනස් කරන්න (chat එකේ බෙදාගත් නිසා) → Vercel env + `.env` යාවත්කාලීන කරන්න
 8. පසුව: අනවශ්‍ය Vercel project `bluecard` මකන්න; Spaceship registrant email verify කර ඇත්දැයි බලන්න; අවශ්‍ය නම් `/api/health` ඉවත් කරන්න
 

@@ -189,9 +189,11 @@ model Payment {
   orderId          String      @unique
   amountCents      Int         // 1000 = 10.00
   currency         String      @default("EUR")
-  status           String      @default("PENDING") // PENDING | PAID | CANCELLED | FAILED | CHARGEDBACK
-  method           String?     // card type from PayHere (VISA, MASTER, …) or MANUAL
-  payherePaymentId String?
+  status           String      @default("PENDING") // PENDING | PAID | CANCELLED | FAILED | REFUNDED | CHARGEDBACK
+  method           String?     // PAYPAL, CARD, MANUAL (older PayHere payments: VISA, MASTER, …)
+  paypalOrderId    String?     @unique // PayPal order (created when the member clicks "Pay")
+  paypalCaptureId  String?     // PayPal transaction ID (shown in the PayPal account)
+  payherePaymentId String?     // older payments made through PayHere
   statusMessage    String?
   reference        String?     // receipt / bank reference for manual payments
   recordedBy       String?     // admin who recorded a manual payment

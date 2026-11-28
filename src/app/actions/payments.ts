@@ -8,8 +8,8 @@ import { getT } from "@/lib/i18n/server";
 import { audit } from "@/lib/audit";
 import { str } from "@/lib/utils";
 import { tidyLine } from "@/lib/text";
-import { FEES, isFeeKind } from "@/lib/payments/config";
-import { payhereReady } from "@/lib/payments/payhere";
+import { FEES, amountString, isFeeKind } from "@/lib/payments/config";
+import { createOrder, paypalReady } from "@/lib/payments/paypal";
 import { feeDue, getJobFee, markPaid } from "@/lib/payments/status";
 
 function toProfile(err: string): never {
@@ -24,22 +24,39 @@ function newOrderId(kind: string) {
 
 /* ---------- member ---------- */
 
-/** Creates a payment for the fee that is due and sends the member to PayHere. */
+/** Creates a payment for the fee that is due, opens a PayPal order for it and sends the member to PayPal. */
 export async function startPayment(fd: FormData) {
   const s = await getSession();
   if (!s) redirect("/login?next=/profile");
-  const { t } = await getT();
+  const { t, locale } = await getT();
   const kind = str(fd, "kind");
   if (!isFeeKind(kind)) toProfile(t("pay.err.generic"));
   const reg = await db.registration.findUnique({ where: { userId: s.uid } });
   if (!reg || reg.status !== "APPROVED") toProfile(t("pay.err.notDue"));
   if (!(await feeDue(s.uid, reg.stage, kind))) toProfile(t("pay.err.notDue"));
-  if (!payhereReady()) toProfile(t("pay.err.notConfigured"));
+  if (!paypalReady()) toProfile(t("pay.err.notConfigured"));
 
   const fee = FEES[kind];
   const p = await db.payment.create({ data: { userId: s.uid, kind, orderId: newOrderId(kind), amountCents: fee.cents, currency: fee.currency } });
+  let approveUrl: string;
+  try {
+    const order = await createOrder({
+      orderId: p.orderId,
+      amount: amountString(p.amountCents),
+      currency: p.currency,
+      description: `Blue Path Way To Germany - ${t(`pay.kind.${kind}`)}`,
+      locale,
+      email: reg.email,
+    });
+    await db.payment.update({ where: { id: p.id }, data: { paypalOrderId: order.id } });
+    approveUrl = order.approveUrl;
+  } catch (e) {
+    console.error("[paypal] create order", e);
+    await db.payment.update({ where: { id: p.id }, data: { status: "FAILED", statusMessage: String((e as Error).message).slice(0, 200) } });
+    toProfile(t("pay.err.generic"));
+  }
   await audit(reg.email, "payment.start", `${p.orderId} ${kind}`);
-  redirect(`/profile/pay/${p.orderId}/checkout`);
+  redirect(approveUrl);
 }
 
 /* ---------- admin ---------- */

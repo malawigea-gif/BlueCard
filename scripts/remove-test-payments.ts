@@ -1,4 +1,4 @@
-// Removes PayHere sandbox (test) payments from the database before PayHere goes live.
+// Removes sandbox (test) payments from the database before payments go live.
 //
 //   npm run payments:list                                         ← shows every payment
 //   npm run payments:remove -- --order=BCJ-MUVIULU7-D400FE        ← shows what would be removed (nothing is changed)

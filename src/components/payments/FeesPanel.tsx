@@ -3,7 +3,7 @@ import { db } from "@/lib/db";
 import { getT } from "@/lib/i18n/server";
 import { fmtDate, type DictKey } from "@/lib/i18n/dict";
 import { FEES, JOB_FEE_INTERVIEWS, JOB_FEE_VALID_DAYS, fmtMoney, type FeeKind } from "@/lib/payments/config";
-import { payhereReady } from "@/lib/payments/payhere";
+import { paypalReady } from "@/lib/payments/paypal";
 import { feeDue, getJobFee, visaFeePaid } from "@/lib/payments/status";
 import { startPayment } from "@/app/actions/payments";
 
@@ -12,13 +12,14 @@ export const STATUS_BADGE: Record<string, string> = {
   PENDING: "bg-amber-100 text-amber-700",
   CANCELLED: "bg-slate-100 text-slate-600",
   FAILED: "bg-red-100 text-red-700",
+  REFUNDED: "bg-slate-100 text-slate-600",
   CHARGEDBACK: "bg-red-100 text-red-700",
 };
 
-/** "Pay $12 with PayHere" — a small form that starts the payment. */
+/** "Pay $12 with PayPal" — a small form that starts the payment. */
 export async function PayButton({ kind, className = "btn-gold" }: { kind: FeeKind; className?: string }) {
   const { t, locale } = await getT();
-  if (!payhereReady()) return <p className="rounded-lg bg-slate-50 p-3 text-sm text-slate-600">{t("pay.err.notConfigured")}</p>;
+  if (!paypalReady()) return <p className="rounded-lg bg-slate-50 p-3 text-sm text-slate-600">{t("pay.err.notConfigured")}</p>;
   return (
     <form action={startPayment}>
       <input type="hidden" name="kind" value={kind} />

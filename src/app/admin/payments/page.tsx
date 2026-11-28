@@ -3,7 +3,7 @@ import { db } from "@/lib/db";
 import { getT } from "@/lib/i18n/server";
 import { fmtDate, type DictKey } from "@/lib/i18n/dict";
 import { FEES, FEE_KINDS, JOB_FEE_INTERVIEWS, JOB_FEE_VALID_DAYS, PAYMENT_STATUSES, fmtMoney, type FeeKind } from "@/lib/payments/config";
-import { payhereConfig, payhereReady } from "@/lib/payments/payhere";
+import { paypalConfig, paypalReady } from "@/lib/payments/paypal";
 import { PageTitle } from "@/components/admin/PageTitle";
 import { Flash, type SP } from "@/components/admin/Flash";
 import { STATUS_BADGE } from "@/components/payments/FeesPanel";
@@ -18,7 +18,7 @@ export default async function AdminPayments({ searchParams }: { searchParams: SP
     db.payment.findMany({ where, orderBy: { createdAt: "desc" }, take: 300, include: { user: { include: { registration: { select: { id: true, fullName: true, cardNo: true } } } } } }),
     db.payment.groupBy({ by: ["kind", "currency"], where: { status: "PAID" }, _sum: { amountCents: true }, _count: true }),
   ]);
-  const c = payhereConfig();
+  const c = paypalConfig();
   const link = (k: string, v: string) => {
     const q = new URLSearchParams({ ...(status ? { status } : {}), ...(kind ? { kind } : {}), [k]: v });
     if (!v) q.delete(k);
@@ -35,8 +35,9 @@ export default async function AdminPayments({ searchParams }: { searchParams: SP
       })} />
       <Flash searchParams={searchParams} />
 
-      <div className={`mb-5 rounded-lg border px-4 py-3 text-sm ${payhereReady() ? (c.sandbox ? "border-amber-200 bg-amber-50 text-amber-800" : "border-emerald-200 bg-emerald-50 text-emerald-800") : "border-red-200 bg-red-50 text-red-700"}`}>
-        {!payhereReady() ? t("apay.notConfigured") : c.sandbox ? t("apay.sandbox", { url: c.siteUrl }) : t("apay.live", { url: c.siteUrl })}
+      <div className={`mb-5 rounded-lg border px-4 py-3 text-sm ${paypalReady() ? (c.sandbox ? "border-amber-200 bg-amber-50 text-amber-800" : "border-emerald-200 bg-emerald-50 text-emerald-800") : "border-red-200 bg-red-50 text-red-700"}`}>
+        {!paypalReady() ? t("apay.notConfigured") : c.sandbox ? t("apay.sandbox", { url: c.siteUrl }) : t("apay.live", { url: c.siteUrl })}
+        {paypalReady() && !c.webhookId && <div className="mt-1 text-xs">{t("apay.noWebhook", { url: c.siteUrl })}</div>}
       </div>
 
       <div className="mb-5 grid gap-4 sm:grid-cols-2">
@@ -84,7 +85,7 @@ export default async function AdminPayments({ searchParams }: { searchParams: SP
                   <td className="px-4 py-3">{t(`pay.kind.${p.kind as FeeKind}`)}<div className="text-xs text-slate-400">{p.orderId}</div></td>
                   <td className="px-4 py-3 font-medium">{fmtMoney(p.amountCents, p.currency, locale)}</td>
                   <td className="px-4 py-3 text-slate-600">{fmtDate(p.paidAt ?? p.createdAt, locale)}</td>
-                  <td className="px-4 py-3 text-slate-600">{p.method === "MANUAL" ? `${t("apay.manual")} — ${p.reference ?? ""}` : p.method || "—"}{p.payherePaymentId && <div className="text-xs text-slate-400">PayHere {p.payherePaymentId}</div>}</td>
+                  <td className="px-4 py-3 text-slate-600">{p.method === "MANUAL" ? `${t("apay.manual")} — ${p.reference ?? ""}` : p.method || "—"}{p.paypalCaptureId && <div className="text-xs text-slate-400">PayPal {p.paypalCaptureId}</div>}{p.payherePaymentId && <div className="text-xs text-slate-400">PayHere {p.payherePaymentId}</div>}</td>
                   <td className="px-4 py-3"><span className={`badge ${STATUS_BADGE[p.status] ?? ""}`}>{t(`pay.status.${p.status}` as DictKey)}</span></td>
                 </tr>
               );
